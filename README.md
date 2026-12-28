@@ -36,10 +36,14 @@ Entries must name Strix Halo, Ryzen AI Max, Radeon 8050S/8060S, or `gfx1151` in 
 
 ## Setup & Configuration
 
+- [burrellka/MyStrixHaloSetup](https://github.com/burrellka/MyStrixHaloSetup) - Two-day Linux Mint and Ubuntu 24.04 guide to a working 128 GB setup: ~120 GB usable memory, NPU beside the GPU, both engines behind one API.
 - [Graphene-Lab/Ryzen-AI-Max-395-SUPERFAST](https://github.com/Graphene-Lab/Ryzen-AI-Max-395-SUPERFAST) - Unattended Fedora 44 installer with four tuned profiles, headed by a 122B MoE decoding at 25 to 28 tok/s on one machine.
+- [hellas-ai/nix-strix-halo](https://github.com/hellas-ai/nix-strix-halo) - Nix flake workspace packaging ML libraries for gfx1151 against ROCm 10.2.0 and TheRock Python wheels.
 - [hogeheer499-commits/strix-halo-guide](https://github.com/hogeheer499-commits/strix-halo-guide) - Evidence-backed guide with raw logs: Qwen4 on the Radeon and the NPU, MTP draft depth, Ollama and llama.cpp recipes, and cross-OEM numbers.
+- [mritzco/strixhalo-recipes](https://github.com/mritzco/strixhalo-recipes) - Reproducible llama.cpp serving recipe registry with scripts, raw measurements and a contribution flow for Strix Halo class Linux boxes.
 - [paolino/dwarfstar-nix](https://github.com/paolino/dwarfstar-nix) - Nix flake building DwarfStar's ROCm backend for gfx1151 so a NixOS host skips the manual ROCm install.
 - [sypherin/strix-halo-setup](https://github.com/sypherin/strix-halo-setup) - Fleet-swap setup notes with per-model numbers: Arete-27B at 45.2 tok/s on ROCmFPX, Qwen3.8-Flash-Next at 72.0 tok/s on halogen.
+- [valentijnvenus/localAIonStrixHalo](https://github.com/valentijnvenus/localAIonStrixHalo) - Five-part, 45-chapter guidebook for local AI on a Minisforum MS-S1 Max with Ryzen AI Max+ 395, covering ROCm and 128 GB unified memory.
 
 ## Inference Engines
 
@@ -51,15 +55,19 @@ llama.cpp, Ollama, vLLM and SGLang all landed `gfx1151` paths upstream. The entr
 - [BlackRiver-AI/DeepRiver-Flash-Server](https://github.com/BlackRiver-AI/DeepRiver-Flash-Server) - Gufo patch series serving the complete DeepSeek V4.1 Flash 1214 checkpoint on 128 GB: all 384 experts, 1M context, a 103 GiB SSD-resident Engram table.
 - [Cheblan/faf](https://github.com/Cheblan/faf) - HIP engine built for concurrent coding agents, serving Qwen4-35B-A3B, Qwen3.8-Flash-Next and Mistral 5 Nano with 1M-token slots and a Responses API.
 - [gufo-org/gufo](https://github.com/gufo-org/gufo) - Open engine for unified-memory Ryzen AI machines, serving text, vision, speech and image models from one binary on gfx1151, with extensions and USB4 two-machine mode.
+- [haloforge-labs/bubo](https://github.com/haloforge-labs/bubo) - Native Windows fork of Gufo using AMD HIP, tuned for Strix Halo laptops with 96 to 128 GB and 200k-token context.
 - [HawgAuto/DeepStrix](https://github.com/HawgAuto/DeepStrix) - Unquantized DeepSeek-V4.1-Flash 763B streaming experts from NVMe through libiree on the GPU and NPU, with no HIP, HSA or XRT linked.
 - [Heretek-AI/chlorine-server](https://github.com/Heretek-AI/chlorine-server) - AGPL clean-room rebuild of the closed halogen 0.1.3 engine from behavioral notes, matching greedy token streams on identical weights.
 - [hon6/hon6-qwen4-inference](https://github.com/hon6/hon6-qwen4-inference) - Fork of llama.cpp plus a hand-written HIP decoder for Qwen4-35B-A3B, reporting prefill on par with Gufo and decode above halogen.
 - [hyukudan/strix-halo-engine-lab](https://github.com/hyukudan/strix-halo-engine-lab) - C++ engine lab with routes for Qwen, DeepSeek, GLM, MiniMax and Nemotron models on one node or a USB4 pair.
+- [IIIIIllllIIIIIlllll/Qwenox](https://github.com/IIIIIllllIIIIIlllll/Qwenox) - Inference framework for Ryzen AI Max 395 on Linux and Windows, limited to Qwen3.8-Flash-Next and kept as a learning reference.
 - [jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo) - C++/HIP and Rust engine: Qwen4 at 126 tok/s single stream, GLM-5.3-Flash and DSpark-drafted DeepSeek at 1M context, with an Anthropic API.
 - [julianmb/halofpx](https://github.com/julianmb/halofpx) - Lemonade-style multi-model server with RDNA 3.5 Wave64 and ROCmFPX kernels, hot-swapping Nemotron, Ornith and DeepSeek V4 builds.
 - [kingjones30/superroc](https://github.com/kingjones30/superroc) - GGUF engine serving 4-bit ROCmFP4 builds with MTP and DSpark drafting and vision, behind OpenAI- and Anthropic-compatible APIs.
 - [mavizao/napkin](https://github.com/mavizao/napkin) - Native engine for Windows 11 and Linux using the GPU, NPU and shared memory of one chip behind OpenAI and Anthropic endpoints.
+- [mikealanni/strix-halo-pipeline](https://github.com/mikealanni/strix-halo-pipeline) - Python pipeline running a model across both the XDNA 2 NPU and RDNA 3.5 iGPU, exposing one OpenAI-compatible endpoint.
 - [mrsirg97-rgb/libosmos](https://github.com/mrsirg97-rgb/libosmos) - C and HIP engine streaming routed experts from SSD at up to 1M context, with 0-ULP bit-exact output whether one chat or sixteen agents run.
+- [otheru-ai/ember](https://github.com/otheru-ai/ember) - Engine built only for gfx1151 and DeepSeek-V4-Flash, tuning CPU, GPU, unified memory and an optional XDNA 2 NPU path together.
 - [peonist-ai/halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server) - Engine written for one GPU and model family: Qwen3.8-Flash-Next at 100 tok/s code decode and a 1.2 s agent first token, closed source in an EULA-gated image.
 - [shawnshekari/strixite](https://github.com/shawnshekari/strixite) - From-scratch HIP engine holding about 70 tok/s decode from 32k to 480k context with Qwen4-35B-A3B in 8-bit, two 512k slots per machine.
 - [shisa-ai/hipEngine](https://github.com/shisa-ai/hipEngine) - HIP-first server with no PyTorch, tuned for RDNA 3 and RDNA 3.5, with continuous batching, a shared KV pool and prefix caching.
@@ -71,6 +79,7 @@ llama.cpp, Ollama, vLLM and SGLang all landed `gfx1151` paths upstream. The entr
 ### llama.cpp Forks & Builds
 
 - [Aristo94/GSQHalo.cpp](https://github.com/Aristo94/GSQHalo.cpp) - Fork of llama.cpp running GSQ-RCO quantizations of Qwen3.8-Flash-Next with faster ROCm prefill and MTP drafting.
+- [ciru-ai/Qwen3.8-Flash-CIRU-STRIX-IU4](https://github.com/ciru-ai/Qwen3.8-Flash-CIRU-STRIX-IU4) - CIRU llama.cpp runtime and quant pack for Qwen3.8-Flash-Next on Strix Halo.
 - [daimonionnn/amd-rocmfpx-for-win](https://github.com/daimonionnn/amd-rocmfpx-for-win) - Only Windows build of the ROCmFPX llama.cpp fork, a PowerShell stack with a measured production config and rejected tuning ideas.
 - [hec-ovi/llama-vulkan-strix](https://github.com/hec-ovi/llama-vulkan-strix) - Docker Compose serving quantized and abliterated Qwen, Gemma and Laguna GGUFs over Vulkan on gfx1151.
 - [Lychee-Technology/llama-cpp-for-strix-halo](https://github.com/Lychee-Technology/llama-cpp-for-strix-halo) - CI-built upstream llama.cpp binaries for gfx1151 with ROCm HIP, Zen 5 targeting and the GGML_HIP_UMA unified-memory flag.
@@ -104,6 +113,8 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 
 - [asf0/radiance-strix-egpu](https://github.com/asf0/radiance-strix-egpu) - Radiance fork adding an aux R9700 beside the iGPU: Qwen3.8-Flash-Next split across both cards, 113 GiB fully resident at about 117 tok/s decode.
 - [ayysasha/Strix-halo-dual-optimized](https://github.com/ayysasha/Strix-halo-dual-optimized) - TP=2 vLLM recipe over a USB4 pair with a tuned fused-MoE Triton config and a single-in-flight policy cutting interconnect latency about 8x.
+- [DasDigitaleMomentum/strix-halo-cuda-combined-toolbox](https://github.com/DasDigitaleMomentum/strix-halo-cuda-combined-toolbox) - Distrobox container running llama.cpp with ROCm and CUDA backends in one build for dual-GPU tensor split with an NVIDIA card.
+- [hyukudan/strix-halo-usb4-driver](https://github.com/hyukudan/strix-halo-usb4-driver) - Linux 7.3 patch series turning the native AMD USB4 controllers of two machines into a DMA interconnect for distributed inference.
 - [jyatesdotdev/strix-rdma](https://github.com/jyatesdotdev/strix-rdma) - General RDMA transport between two hosts over the Thunderbolt NHI DMA rings, workload-agnostic and CI-tested.
 - [pepuscz/strix-halo-llm](https://github.com/pepuscz/strix-halo-llm) - Measured recipes for six models on a BOSGAME M5, three lifted by two OCuLink RX 7900 XTX cards to 39 to 61 tok/s on real code prompts.
 - [Shoestring-dev/StrixFold](https://github.com/Shoestring-dev/StrixFold) - TensorFold HIP backend and Strix kernels splitting DeepSeek-V4.1-Flash across two boxes over USB4 or RDMA: 77.1 tok/s code on a pair.
@@ -120,10 +131,13 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 
 ## Quants, Models & Extensions
 
+- [boomskats/gufochonk](https://github.com/boomskats/gufochonk) - Gufo extension for Mistral 5 Nano keeping MXFP4 experts and Q8_0 dense weights, with MTP depth-3 and Pixtral vision: 41.4 tok/s decode.
 - [ciru-ai/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151](https://github.com/ciru-ai/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151) - Inkling 2 Mini repack with fitted experts for a tuned ROCm vLLM runtime and DSpark drafting.
 - [franzmoca/ds41-gufo-extension](https://github.com/franzmoca/ds41-gufo-extension) - Gufo extension adding DeepSeek V4.1 Flash with DSpark drafting, vision, tool calls and SSD expert streaming.
 - [franzmoca/hy4-gufo-extension](https://github.com/franzmoca/hy4-gufo-extension) - Gufo extension for Tencent Hy4.1 and Hy4 Flash: GGUF and EXL3 packs with DFly2 drafting, vision and tool calls.
 - [headbouyJB/inkling2-gufo](https://github.com/headbouyJB/inkling2-gufo) - Gufo extension running Inkling 2 Mini on gfx1151 through HIP kernels.
+- [julianmb/ds4fa](https://github.com/julianmb/ds4fa) - DeepSeek V4 Flash 284B on gfx1151 via ROCmFPX and DSpark: up to 32 tok/s decode and about 250 tok/s prefill.
+- [julianmb/haloq38flash](https://github.com/julianmb/haloq38flash) - Qwen3.8-Flash-Next 91 GiB quant with a 4-bit n-gram table, SSD streaming to 262k context and 56 tok/s MTP decode.
 - [julianmb/q38rocm](https://github.com/julianmb/q38rocm) - Qwen 3.8 27B published as 4.26 bpw ROCmFP4_FAST GGUF: 36 tok/s with MTP on Mesa RADV Wave64.
 - [kingjones30/strix-halo-quant-lab](https://github.com/kingjones30/strix-halo-quant-lab) - ROCmFP4 4-bit quantization lab publishing measured benchmark tables for large-model quants.
 - [KyaniteLabs/qwen38-27b-strix-halo](https://github.com/KyaniteLabs/qwen38-27b-strix-halo) - Frozen optimal Qwen3.8-27B configuration on a $1,400 machine, with 262k needle-exact retrieval and a fixed vision tower.
@@ -136,9 +150,12 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [GEEKOMOfficial/geekom-a9-mega-local-llm-benchmarks](https://github.com/GEEKOMOfficial/geekom-a9-mega-local-llm-benchmarks) - Vendor records of 100 reproducible llama.cpp benchmark runs on the A9 Mega with Ryzen AI Max+ 395 and 388.
 - [huppiflupp/strix-halo-llm-speeds](https://github.com/huppiflupp/strix-halo-llm-speeds) - Consolidated speed sheet of every LLM its author measured on a 128 GB Max+ 395, generation and prompt tokens per second.
 - [sudoingX/qwen4-35b-mtp](https://github.com/sudoingX/qwen4-35b-mtp) - Paired A/B runs of the MTP head shipped inside the Qwen4-35B-A3B GGUF: 1.45 to 1.71x decode on three hardware classes including the full 1M window here.
+- [tomasreminek/strix-halo](https://github.com/tomasreminek/strix-halo) - Measured recipes with frozen CSVs, logs and patches: DeepSeek V4.1 Flash 1214 at 29.4 to 34.8 tok/s decode and 1M-token context.
 
 ## Serving Stacks & Control Planes
 
+- [apellegr/Strix-Halo-Models](https://github.com/apellegr/Strix-Halo-Models) - Server toolkit with 38 pre-tuned model configs and benchmarks: 70 tok/s on Qwen3 Coder 30B MoE and 51 tok/s on GPT-OSS 120B.
+- [botAGI/AGmind64](https://github.com/botAGI/AGmind64) - Finished one-command self-hosted stack for Strix Halo: local OpenAI-compatible LLM, embeddings, RAG, observability and SSO.
 - [botAGI/strix-halo-multislot](https://github.com/botAGI/strix-halo-multislot) - Multi-slot serving recipes with honest benchmarks, led by 236 tok/s aggregate at 32 streams on llama.cpp Vulkan.
 - [Hal0ai/hal0](https://github.com/Hal0ai/hal0) - Self-hosted platform turning a 128 GB box into a private OpenAI-compatible appliance: backend slots, a gateway, and a Vue UI on FastAPI and systemd.
 - [jaedync/crucible-kiln](https://github.com/jaedync/crucible-kiln) - Live dashboard and OpenAI gateway over a Crucible machine, reading engine progress from the systemd journal.
@@ -148,12 +165,14 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 ## Image & Media Generation
 
 - [bkpaine1/AMD-Strix-Halo-AI-Guide](https://github.com/bkpaine1/AMD-Strix-Halo-AI-Guide) - LTX-2 audio-video generation guide over ComfyUI and TheRock: 10-second talking videos in about 10 minutes on 128 GB.
+- [ciru-ai/ComfyUI-CiruImageAccelerator](https://github.com/ciru-ai/ComfyUI-CiruImageAccelerator) - ComfyUI node predicting Qwen Image 2.1 Turbo denoiser outputs with a packed attention path for gfx1151, cutting sampling steps.
 - [hec-ovi/comfyui-strix-docker](https://github.com/hec-ovi/comfyui-strix-docker) - ComfyUI container on Ubuntu 26.04 with uv-managed Python and a pinned TheRock stack.
 - [hec-ovi/text-to-3D-skill](https://github.com/hec-ovi/text-to-3D-skill) - Text-to-GLB pipeline pairing FLUX.2 klein with a Vulkan-only TRELLIS.2 engine on the integrated GPU.
 - [IgnatBeresnev/comfyui-gfx1151](https://github.com/IgnatBeresnev/comfyui-gfx1151) - Dockered ComfyUI with PyTorch and flash-attention on gfx1151, built on AMD's preview wheels.
 - [kyuz0/amd-strix-halo-comfyui-toolboxes](https://github.com/kyuz0/amd-strix-halo-comfyui-toolboxes) - ComfyUI container with full ROCm and validated Flux, Wan and Hunyuan image and video workflows on 64 to 128 GB machines.
 - [kyuz0/amd-strix-halo-image-video-toolboxes](https://github.com/kyuz0/amd-strix-halo-image-video-toolboxes) - Toolbox container set for image and video generation on gfx1151, part of the Strix Halo AI Toolboxes project.
 - [Legendofzaday/halodiffuse](https://github.com/Legendofzaday/halodiffuse) - Rust and Vulkan diffusion runner with benchmark tables for SD 3.5 Large Turbo and Z-Image-Turbo.
+- [pccr10001/comfyui-gfx1151-fa](https://github.com/pccr10001/comfyui-gfx1151-fa) - Docker Compose ComfyUI build with Flash Attention for Ryzen AI Max+ 395 on gfx1151.
 - [zacharydenton/h3-hrx](https://github.com/zacharydenton/h3-hrx) - MiniMax H3 image, video and audio generation in Rust on Loom kernels: a 5-second 1344x768 clip with audio in about 32 minutes.
 
 ## Audio & Speech
@@ -177,9 +196,11 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 
 ## Operating Systems & Containers
 
+- [gufo-org/toolboxes](https://github.com/gufo-org/toolboxes) - Reproducible Docker and Podman images built from pinned Nix flake derivations for gfx1151 and XDNA 2, running as a dedicated non-root user.
 - [jonah-malone/strix-halo-proxmox](https://github.com/jonah-malone/strix-halo-proxmox) - Ansible and Terraform pipeline building Proxmox VMs with GPU passthrough on this platform.
 - [kyuz0/amd-strix-halo-gfx1151-toolboxes](https://github.com/kyuz0/amd-strix-halo-gfx1151-toolboxes) - Index of the Strix Halo AI Toolboxes container families and their central host-setup guide.
 - [kyuz0/amd-strix-halo-toolboxes](https://github.com/kyuz0/amd-strix-halo-toolboxes) - Prebuilt Vulkan and ROCm llama.cpp containers for gfx1151, installed and updated through AI Toolbox Cockpit.
+- [kyuz0/strix-halo-ds4-toolbox](https://github.com/kyuz0/strix-halo-ds4-toolbox) - Prebuilt container for antirez's ds4 DeepSeek V4 Flash engine on gfx1151, installed through AI Toolbox Cockpit.
 
 ## Community & Resources
 
