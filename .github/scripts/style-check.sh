@@ -36,13 +36,11 @@ while IFS= read -r entry; do
   prose=$(printf '%s' "$desc" | sed 's/`[^`]*`//g')
 
   # ---- S5 naming canon (ERROR: one spelling per thing, no exceptions) ----
-  printf '%s' "$prose" | grep -qE '\bgfx ?115[01]\b|\bGFX115[01]\b' \
-    && printf '%s' "$prose" | grep -qvE 'gfx115[01]' \
-    && report ERROR "$ln" "S5/gfx-casing" "use gfx1151 or gfx1150"
+  printf '%s' "$prose" | grep -qE '\bgfx ?1151\b|\bGFX1151\b' \
+    && printf '%s' "$prose" | grep -qvE 'gfx1151' \
+    && report ERROR "$ln" "S5/gfx-casing" "use gfx1151"
   printf '%s' "$prose" | grep -qE '\bstrix[- ]halo\b' \
     && report ERROR "$ln" "S5/StrixHalo-casing" "canon is 'Strix Halo'"
-  printf '%s' "$prose" | grep -qE '\bStrix[- ]Point\b.*\bStrix[- ]Point\b' \
-    && report ERROR "$ln" "S5/StrixPoint-casing" "canon is 'Strix Point'"
   printf '%s' "$prose" | grep -qE '\bRoCM\b|\brocm\b|\bROCM\b' \
     && report ERROR "$ln" "S5/ROCm-casing" "canon is 'ROCm'"
   printf '%s' "$prose" | grep -qE '\bvllm\b|\bVLLM\b|\bVllm\b' \
@@ -80,7 +78,7 @@ while IFS= read -r entry; do
   # Mechanical proxy: a long line with no digit and no named technique is prose bloat.
   if [ "$words" -gt 16 ]; then
     printf '%s' "$desc" | grep -qE '[0-9]' \
-      || printf '%s' "$desc" | grep -qiE 'gfx1151|gfx1150|ROCm|HIP|MTP|DFlash|DSpark|DFly|EXL3|GGUF|GSQ|vLLM|SGLang|llama\.cpp|Vulkan|Mesa|Wave64|ROCmFP4|ROCmFPX|MoE|NVFP4|MXFP4|INT4|AWQ|FP8|XDNA|NPU|USB4|Thunderbolt|RDNA|unified.memory|one-command|clean.room|bit.exact' \
+      || printf '%s' "$desc" | grep -qiE 'gfx1151|ROCm|HIP|MTP|DFlash|DSpark|DFly|EXL3|GGUF|GSQ|vLLM|SGLang|llama\.cpp|Vulkan|Mesa|Wave64|ROCmFP4|ROCmFPX|MoE|NVFP4|MXFP4|INT4|AWQ|FP8|XDNA|NPU|USB4|Thunderbolt|RDNA|unified.memory|one-command|clean.room|bit.exact' \
       || report WARN "$ln" "S7/evidence-density" "$words words with no number and no named technique"
   fi
 
