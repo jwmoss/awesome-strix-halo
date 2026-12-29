@@ -41,10 +41,12 @@ Entries must name Strix Halo, Ryzen AI Max, Radeon 8050S/8060S, or `gfx1151` in 
 
 ## Setup & Configuration
 
+- [AUR: halo-ai-core](https://aur.archlinux.org/packages/halo-ai-core) - Arch package that installs ROCm, llama.cpp, the Lemonade SDK, the Gaia SDK and Caddy on a gfx1151 machine.
 - [burrellka/MyStrixHaloSetup](https://github.com/burrellka/MyStrixHaloSetup) - Two-day Linux Mint and Ubuntu 24.04 guide to a working 128 GB setup: ~120 GB usable memory, NPU beside the GPU, both engines behind one API.
 - [Graphene-Lab/Ryzen-AI-Max-395-SUPERFAST](https://github.com/Graphene-Lab/Ryzen-AI-Max-395-SUPERFAST) - Unattended Fedora 44 installer with four tuned profiles, headed by a 122B MoE decoding at 25 to 28 tok/s on one machine.
 - [hellas-ai/nix-strix-halo](https://github.com/hellas-ai/nix-strix-halo) - Nix flake workspace packaging ML libraries for gfx1151 against ROCm 10.2.0 and TheRock Python wheels.
 - [hogeheer499-commits/strix-halo-guide](https://github.com/hogeheer499-commits/strix-halo-guide) - Evidence-backed guide with raw logs: Qwen4 on the Radeon and the NPU, MTP draft depth, Ollama and llama.cpp recipes, and cross-OEM numbers.
+- [huppiflupp/strix-halo-npu-linux](https://github.com/huppiflupp/strix-halo-npu-linux) - Notes and a reproducible setup script for the XDNA NPU on Nobara and Fedora, built from AMD's xdna-driver.
 - [mritzco/strixhalo-recipes](https://github.com/mritzco/strixhalo-recipes) - Reproducible llama.cpp serving recipe registry with scripts, raw measurements and a contribution flow for Strix Halo class Linux boxes.
 - [paolino/dwarfstar-nix](https://github.com/paolino/dwarfstar-nix) - Nix flake building DwarfStar's ROCm backend for gfx1151 so a NixOS host skips the manual ROCm install.
 - [sypherin/strix-halo-setup](https://github.com/sypherin/strix-halo-setup) - Fleet-swap setup notes with per-model numbers: Arete-27B at 45.2 tok/s on ROCmFPX, Qwen3.8-Flash-Next at 72.0 tok/s on halogen.
@@ -57,6 +59,7 @@ llama.cpp, Ollama, vLLM and SGLang all landed `gfx1151` paths upstream. The entr
 ### Strix Halo Engines
 
 - [1bit-MONSTER/engine](https://github.com/1bit-MONSTER/engine) - Model-agnostic engine serving the GPU through AMD's HRX runtime and the XDNA 2 NPU through its own runtime, shipped as a bootable image and a Lemonade backend.
+- [basecompute/baseRT](https://github.com/basecompute/baseRT) - LLM runtime with a CLI and Node bindings, adding AMD Strix Halo gfx1151 and Strix Point targets on Linux and Windows beside Apple Silicon.
 - [BlackRiver-AI/DeepRiver-Flash-Server](https://github.com/BlackRiver-AI/DeepRiver-Flash-Server) - Gufo patch series serving the complete DeepSeek V4.1 Flash 1214 checkpoint on 128 GB: all 384 experts, 1M context, a 103 GiB SSD-resident Engram table.
 - [Cheblan/faf](https://github.com/Cheblan/faf) - HIP engine built for concurrent coding agents, serving Qwen4-35B-A3B, Qwen3.8-Flash-Next and Mistral 5 Nano with 1M-token slots and a Responses API.
 - [DravenRayne/Deepspire-strix-halo](https://github.com/DravenRayne/Deepspire-strix-halo) - Standalone DeepSeek V4.1 Flash 1214 server on 128 GB: MiaAI EXL3 1.55 bpw routed experts, 103 GiB SSD Engram, DSpark drafting, 1,048,576-token context.
@@ -70,6 +73,7 @@ llama.cpp, Ollama, vLLM and SGLang all landed `gfx1151` paths upstream. The entr
 - [jaedync/crucible-strix-halo](https://github.com/jaedync/crucible-strix-halo) - C++/HIP and Rust engine: Qwen4 at 126 tok/s single stream, GLM-5.3-Flash and DSpark-drafted DeepSeek at 1M context, with an Anthropic API.
 - [julianmb/halofpx](https://github.com/julianmb/halofpx) - Lemonade-style multi-model server with RDNA 3.5 Wave64 and ROCmFPX kernels, hot-swapping Nemotron, Ornith and DeepSeek V4 builds.
 - [kingjones30/superroc](https://github.com/kingjones30/superroc) - GGUF engine serving 4-bit ROCmFP4 builds with MTP and DSpark drafting and vision, behind OpenAI- and Anthropic-compatible APIs.
+- [liangshen68/FreeTokenHalo](https://github.com/liangshen68/FreeTokenHalo) - FreeToken MoE serving engine fork adding Strix Halo gfx1151 ROCm support and platform-specific kernel tuning.
 - [mavizao/napkin](https://github.com/mavizao/napkin) - Native engine for Windows 11 and Linux using the GPU, NPU and shared memory of one chip behind OpenAI and Anthropic endpoints.
 - [mikealanni/strix-halo-pipeline](https://github.com/mikealanni/strix-halo-pipeline) - Python pipeline running a model across both the XDNA 2 NPU and RDNA 3.5 iGPU, exposing one OpenAI-compatible endpoint.
 - [mrsirg97-rgb/libosmos](https://github.com/mrsirg97-rgb/libosmos) - C and HIP engine streaming routed experts from SSD at up to 1M context, with 0-ULP bit-exact output whether one chat or sixteen agents run.
@@ -80,6 +84,7 @@ llama.cpp, Ollama, vLLM and SGLang all landed `gfx1151` paths upstream. The entr
 - [spule-dev/spule](https://github.com/spule-dev/spule) - Standalone EXL3 engine running a 95B model on one machine or a 422B model on a USB4 TP=2 pair, with no Python, PyTorch or hipBLAS.
 - [strigid-ai/strigid](https://github.com/strigid-ai/strigid) - Clean-room Gufo fork for Mistral 5 Nano 95B: 119 to 158 tok/s greedy decode, 214 tok/s across 8 users, native vision and a co-resident image model.
 - [tsaipifong/whirl-llm](https://github.com/tsaipifong/whirl-llm) - Windows C++/HIP engine needing only the AMD driver, measured ahead of llama.cpp b11960 at every prompt length on the Radeon 8060S.
+- [uncrayon/zs-abyss-engine](https://github.com/uncrayon/zs-abyss-engine) - Zero-dependency Rust and HIP engine for gfx1151 with a CLI, OpenAI server and quantizer, and four model-specific backends.
 - [VincentBailly/taranis](https://github.com/VincentBailly/taranis) - Fully open engine and tuned HIP/ROCr runtime for Qwen3.8-Flash-Next, decoding 89% faster than stock llama.cpp on Strix Halo.
 
 ### llama.cpp Forks & Builds
@@ -139,6 +144,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 
 ## Quants, Models & Extensions
 
+- [accemlcc/ling32-gufo-extension](https://github.com/accemlcc/ling32-gufo-extension) - Gufo source extension for Ling-3.2-air on gfx1151: hybrid KDA and Gated MLA MoE with embedded MTP.
 - [boomskats/gufochonk](https://github.com/boomskats/gufochonk) - Gufo extension for Mistral 5 Nano keeping MXFP4 experts and Q8_0 dense weights, with MTP depth-3 and Pixtral vision: 41.4 tok/s decode.
 - [ciru-ai/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151](https://github.com/ciru-ai/Inkling-2-Mini-CIRU-Halo-Agent-gfx1151) - Inkling 2 Mini repack with fitted experts for a tuned ROCm vLLM runtime and DSpark drafting.
 - [franzmoca/ds41-gufo-extension](https://github.com/franzmoca/ds41-gufo-extension) - Gufo extension adding DeepSeek V4.1 Flash with DSpark drafting, vision, tool calls and SSD expert streaming.
@@ -149,6 +155,8 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [julianmb/q38rocm](https://github.com/julianmb/q38rocm) - Qwen 3.8 27B published as 4.26 bpw ROCmFP4_FAST GGUF: 36 tok/s with MTP on Mesa RADV Wave64.
 - [kingjones30/strix-halo-quant-lab](https://github.com/kingjones30/strix-halo-quant-lab) - ROCmFP4 4-bit quantization lab publishing measured benchmark tables for large-model quants.
 - [KyaniteLabs/qwen38-27b-strix-halo](https://github.com/KyaniteLabs/qwen38-27b-strix-halo) - Frozen optimal Qwen3.8-27B configuration on a $1,400 machine, with 262k needle-exact retrieval and a fixed vision tower.
+- [mminggmmingg/cohere-transcribe-gufo-extension](https://github.com/mminggmmingg/cohere-transcribe-gufo-extension) - Gufo extension running Cohere Transcribe 2 speech recognition in 14 languages on the XDNA 2 NPU, keeping the GPU free.
+- [zacharydenton/hrxdb](https://github.com/zacharydenton/hrxdb) - Embedded GPU vector index for gfx1151 and Radeon VII, built in Rust on HRX and Loom with measured Strix Halo numbers.
 
 ## Benchmarks
 
@@ -157,6 +165,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [botAGI/strix-halo-llm-benchmarks](https://github.com/botAGI/strix-halo-llm-benchmarks) - Measured llama.cpp Vulkan and ROCm numbers for the Radeon 8060S with 128 GB unified memory.
 - [GEEKOMOfficial/geekom-a9-mega-local-llm-benchmarks](https://github.com/GEEKOMOfficial/geekom-a9-mega-local-llm-benchmarks) - Vendor records of 100 reproducible llama.cpp benchmark runs on the A9 Mega with Ryzen AI Max+ 395 and 388.
 - [huppiflupp/strix-halo-llm-speeds](https://github.com/huppiflupp/strix-halo-llm-speeds) - Consolidated speed sheet of every LLM its author measured on a 128 GB Max+ 395, generation and prompt tokens per second.
+- [Keith-CY/amd-ai-bench](https://github.com/Keith-CY/amd-ai-bench) - Single binary comparing ROCm, Vulkan, CPU and NPU paths on AMD Radeon and Ryzen AI machines with identical weights and requests.
 - [sudoingX/qwen4-35b-mtp](https://github.com/sudoingX/qwen4-35b-mtp) - Paired A/B runs of the MTP head shipped inside the Qwen4-35B-A3B GGUF: 1.45 to 1.71x decode on three hardware classes including the full 1M window here.
 - [tomasreminek/strix-halo](https://github.com/tomasreminek/strix-halo) - Measured recipes with frozen CSVs, logs and patches: DeepSeek V4.1 Flash 1214 at 29.4 to 34.8 tok/s decode and 1M-token context.
 
@@ -169,6 +178,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [Hal0ai/hal0](https://github.com/Hal0ai/hal0) - Self-hosted platform turning a 128 GB box into a private OpenAI-compatible appliance: backend slots, a gateway, and a Vue UI on FastAPI and systemd.
 - [jaedync/crucible-kiln](https://github.com/jaedync/crucible-kiln) - Live dashboard and OpenAI gateway over a Crucible machine, reading engine progress from the systemd journal.
 - [jwmoss/owl](https://github.com/jwmoss/owl) - NixOS module running halogen, Gufo and Maya as systemd services with one model at a time, GPU memory preflight, and SHA-verified weights.
+- [kyuz0/ai-toolbox-cockpit](https://github.com/kyuz0/ai-toolbox-cockpit) - Textual terminal app installing, updating and entering Toolbx and Distrobox containers, and managing GGUF, EXL3 and HGN model packs.
 - [ztobs/strix-halo-llm-stack](https://github.com/ztobs/strix-halo-llm-stack) - Front end built on llama-swap placing Lemonade's llama.cpp builds and Gufo behind one endpoint and catalog, with a TUI for models and keys.
 
 ## Image & Media Generation
@@ -187,24 +197,32 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 ## Audio & Speech
 
 - [julianmb/npuhalo-speech](https://github.com/julianmb/npuhalo-speech) - Whisper-v3-turbo running on the 50 TOPS XDNA 2 NPU with pyannote diarization, an OpenAI-compatible server and a browser studio.
+- [oresk/lemonade-npu-toolbox](https://github.com/oresk/lemonade-npu-toolbox) - Container image running Lemonade Server and FastFlowLM on the XDNA 2 NPU, using `/dev/accel` instead of the GPU devices.
 - [shawnshekari/navi-tts](https://github.com/shawnshekari/navi-tts) - Pure-HIP Qwen3-TTS engine measured at 98 ms time-to-first-audio on this APU, with OpenAI and XTTS-dialect APIs.
 
 ## Tools & Monitoring
 
 - [boxwrench/xdna-top](https://github.com/boxwrench/xdna-top) - Linux terminal monitor that records GPU memory use alongside per-process NPU submissions and completions.
+- [craiu/strixDash](https://github.com/craiu/strixDash) - Lightweight read-only dashboard for a single Strix Halo box running halogen or llama.cpp, showing throughput, KV cache and host counters.
+- [DAE51D/strix-halo-power](https://github.com/DAE51D/strix-halo-power) - Power-mode switcher for Strix Halo with a Plasma 6 applet, D-Bus service and CLI, plus a cost tracker.
+- [hyukudan/strix-halo-power-tuning](https://github.com/hyukudan/strix-halo-power-tuning) - Runtime lower-only clock and power caps with transactional rollback, plus measured LLM inference results.
 - [ianbarber/strix-halo-skills](https://github.com/ianbarber/strix-halo-skills) - Claude Code skill that installs PyTorch on gfx1151 where the official wheels do not work.
 - [jwmoss/strixhalo-doctor](https://github.com/jwmoss/strixhalo-doctor) - Read-only diagnostic CLI turning system, GPU and container signals into likely causes with evidence.
 - [LaurentZuijdwijk/bosgame-m5-gnome-extension](https://github.com/LaurentZuijdwijk/bosgame-m5-gnome-extension) - GNOME top-bar power-level indicator for the Bosgame M5.
 - [lhl/amdtop](https://github.com/lhl/amdtop) - TUI frontend built on amdgpu_top that adds XDNA 2 NPU telemetry, in nvitop style.
 - [loom-fun/loom-skills](https://github.com/loom-fun/loom-skills) - Agent skills letting Claude, Codex or Pi author and serve Loom model programs on gfx1151.
 - [mattkeenan/zenpower5](https://github.com/mattkeenan/zenpower5) - Kernel driver exposing Zen 5 temperature, voltage, current and power through sysfs via SVI2 and RAPL.
+- [mikeroysoft/gpuflo](https://github.com/mikeroysoft/gpuflo) - Read-only AMD GPU telemetry TUI that recognizes gfx1151 and reports GTT memory occupancy.
 - [nathanmarlor/strix-halo-fan-control](https://github.com/nathanmarlor/strix-halo-fan-control) - Direct EC fan control for mini-PCs, validated on the Bosgame M5, fixing sustained-load throttling.
 - [netpub/strix-halo-dashboard](https://github.com/netpub/strix-halo-dashboard) - Self-hosted dashboard for llama-server on Fedora and Podman quadlet hosts.
 - [raimondomartire/ms-s1-max-fans-control](https://github.com/raimondomartire/ms-s1-max-fans-control) - Linux fan control for the Minisforum MS-S1 MAX.
 - [woct0rdho/rdna35-isa-markdown](https://github.com/woct0rdho/rdna35-isa-markdown) - RDNA 3.5 instruction-set manual converted to Markdown for AI retrieval.
+- [zacharydenton/hrx-rs](https://github.com/zacharydenton/hrx-rs) - Rust bindings for HRX and Loom giving owned GPU and NPU execution on gfx1151 and its XDNA NPU.
 
 ## Operating Systems & Containers
 
+- [AUR: llama.cpp-gfx1151](https://aur.archlinux.org/packages/llama.cpp-gfx1151) - Arch package building llama.cpp with ROCm and Vulkan for gfx1151.
+- [AUR: rocm-gfx1151-bin](https://aur.archlinux.org/packages/rocm-gfx1151-bin) - Arch package of the ROCm Core SDK for Ryzen AI Max 300 and 400 Strix Halo systems.
 - [gufo-org/toolboxes](https://github.com/gufo-org/toolboxes) - Reproducible Docker and Podman images built from pinned Nix flake derivations for gfx1151 and XDNA 2, running as a dedicated non-root user.
 - [jonah-malone/strix-halo-proxmox](https://github.com/jonah-malone/strix-halo-proxmox) - Ansible and Terraform pipeline building Proxmox VMs with GPU passthrough on this platform.
 - [kyuz0/amd-strix-halo-gfx1151-toolboxes](https://github.com/kyuz0/amd-strix-halo-gfx1151-toolboxes) - Index of the Strix Halo AI Toolboxes container families and their central host-setup guide.
