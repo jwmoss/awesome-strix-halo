@@ -92,4 +92,6 @@ alphabetical order within each section, and duplicate links.
 
 We may rewrite the description of an accepted entry to match the rest of the list, in a separate commit after the merge.
 
+English `README.md` is canonical. `README.zh-CN.md` is a community translation; update it when you can, but do not block a pull request on it.
+
 By contributing, you agree that your contribution is released under [CC0 1.0](LICENSE).

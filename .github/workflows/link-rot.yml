@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # entry-drift reads git blame to date each line
 
       - name: Check entry links
         id: check
@@ -41,3 +43,21 @@ jobs:
           else
             gh issue create --title "Link rot detected" --label link-rot --body-file report.md
           fi
+
+      - name: Queue entries whose upstream has moved past their description
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report=$(bash .github/scripts/entry-drift.sh README.md 2>&1) || true
+          echo "$report"
+          {
+            echo '## Entry drift'
+            echo
+            echo 'Entries whose upstream has committed a lot since their line was last written.'
+            echo 'Re-read these and update the line if it is no longer the best thing to say.'
+            echo
+            echo '```'
+            echo "$report"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

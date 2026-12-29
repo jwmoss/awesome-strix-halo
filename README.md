@@ -1,6 +1,10 @@
 # Awesome AMD Strix Halo [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 > A curated list of awesome LLM inference engines, tools, guides, and resources for AMD Strix Halo and its unified-memory Ryzen AI machines.
+
+**Searchable site:** [jwmoss.github.io/awesome-strix-halo](https://jwmoss.github.io/awesome-strix-halo/)
 
 Strix Halo is AMD's desktop APU family (`gfx1151`): Ryzen AI Max 385, Max+ 390, and Max+ 395, with a Radeon 8050S (32 CU) or 8060S (40 CU) RDNA 3.5 iGPU and up to 128 GB of LPDDR5X-8000 unified memory that the GPU addresses through GTT, beside an XDNA 2 NPU. Configurations differ by memory (32, 64, or 128 GB), CPU cores (8, 12, or 16), iGPU (32 or 40 CU), and firmware UMA/GTT settings, so a number in this list belongs to the configuration its author names. Machines include the Framework Desktop, AMD Ryzen AI Halo dev box, GMKtec EVO-X2, Bosgame M5, Minisforum MS-S1 MAX, ASUS ROG Flow Z13, and GEEKOM A9 Mega. The community shipped an unusual number of from-scratch engines for this one chip; this list collects them with the evidence each author published.
 
@@ -27,6 +31,7 @@ Entries must name Strix Halo, Ryzen AI Max, Radeon 8050S/8060S, or `gfx1151` in 
 - [Tools & Monitoring](#tools--monitoring)
 - [Operating Systems & Containers](#operating-systems--containers)
 - [Community & Resources](#community--resources)
+- [Contributors](#contributors)
 
 ## Official & Platform
 
@@ -208,6 +213,10 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [r/StrixHalo](https://www.reddit.com/r/StrixHalo/) - Community subreddit where most engines in this list were first announced, with benchmarks and troubleshooting.
 - [Strix Halo HomeLab wiki](https://github.com/kyuz0/strixhalo-homelab) - Community wiki covering hardware, OSes and AI setup for Ryzen AI MAX systems.
 - [Strix Halo Stars](https://strix-halo-stars.com/) - Interview series with people building software for this platform, including AMD's Lemonade team.
+
+## Contributors
+
+Thanks to everyone who has contributed entries, fixes, and reviews. See the [contributors graph](https://github.com/jwmoss/awesome-strix-halo/graphs/contributors).
 
 ## Contributing
 

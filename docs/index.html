@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome AMD Strix Halo — Search</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1f23; --muted:#59636e; --bg:#fff; --line:#d0d7de; --accent:#0969da; --chip:#f6f8fa; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#8b949e; --bg:#0d1117; --line:#30363d; --accent:#58a6ff; --chip:#161b22; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  p.sub { color: var(--muted); margin: 0 0 1.5rem; }
+  a { color: var(--accent); }
+  .search { position: sticky; top: 0; background: var(--bg); padding: .75rem 0; z-index: 1; }
+  input { width: 100%; padding: .7rem .9rem; font: inherit; color: var(--fg); background: var(--chip); border: 1px solid var(--line); border-radius: 8px; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
+  h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; }
+  h3 { font-size: 1rem; color: var(--muted); margin: 1.25rem 0 .35rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .name { font-weight: 600; }
+  .desc { color: var(--muted); margin: .1rem 0 0; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Awesome AMD Strix Halo</h1>
+  <p class="sub">Searchable list of LLM engines, tools, guides, and resources for AMD Strix Halo (<code>gfx1151</code>). <a href="https://github.com/jwmoss/awesome-strix-halo">Source on GitHub</a></p>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search engines, tools, models, sections…" autofocus aria-label="Search entries">
+    <p class="count" id="count">Loading…</p>
+  </div>
+  <div id="results"></div>
+  <footer>
+    <p>Entries are read from the <a href="https://github.com/jwmoss/awesome-strix-halo/blob/main/README.md">README</a>. <a href="https://github.com/jwmoss/awesome-strix-halo/blob/main/contributing.md">Contributions</a> welcome.</p>
+  </footer>
+</main>
+<script>
+const README = "https://raw.githubusercontent.com/jwmoss/awesome-strix-halo/main/README.md";
+const ENTRY = /^- \[([^\]]+)\]\((https?:\/\/[^)]+)\) - (.+)$/;
+let entries = [];
+
+function el(tag, attrs = {}, text = "") {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text) node.textContent = text;
+  return node;
+}
+
+function render(query) {
+  const q = query.trim().toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const matches = entries.filter(e => {
+    const hay = (e.name + " " + e.desc + " " + e.section + " " + e.group).toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  document.getElementById("count").textContent =
+    matches.length + " of " + entries.length + " entries" + (q ? ' matching "' + query.trim() + '"' : "");
+  const root = document.getElementById("results");
+  root.textContent = "";
+  let lastGroup = "", lastSection = "";
+  for (const e of matches) {
+    if (e.group !== lastGroup) {
+      root.appendChild(el("h2", {}, e.group));
+      lastGroup = e.group; lastSection = "";
+    }
+    if (e.section !== e.group && e.section !== lastSection) {
+      root.appendChild(el("h3", {}, e.section));
+      lastSection = e.section;
+    }
+    const li = el("li");
+    const a = el("a", { href: e.url, class: "name", target: "_blank", rel: "noopener" }, e.name);
+    li.appendChild(a);
+    li.appendChild(el("p", { class: "desc" }, e.desc));
+    root.appendChild(li);
+  }
+  if (!matches.length) root.appendChild(el("p", { class: "count" }, "No entries match that search."));
+}
+
+fetch(README)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(text => {
+    let group = "", section = "";
+    for (const line of text.split("\n")) {
+      if (line.startsWith("### ")) { section = line.slice(4).trim(); continue; }
+      if (line.startsWith("## ")) { group = line.slice(3).trim(); section = group; continue; }
+      const m = line.match(ENTRY);
+      if (!m) continue;
+      if (["Contents", "Contributing", "Contributors"].includes(group)) continue;
+      entries.push({ name: m[1], url: m[2], desc: m[3], group, section: section || group });
+    }
+    const q = new URLSearchParams(location.search).get("q") || "";
+    const input = document.getElementById("q");
+    input.value = q;
+    input.addEventListener("input", () => render(input.value));
+    render(q);
+  })
+  .catch(err => {
+    document.getElementById("count").textContent = "Could not load README: " + err.message;
+  });
+</script>
+</body>
+</html>
