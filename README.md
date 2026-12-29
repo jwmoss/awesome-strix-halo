@@ -118,6 +118,8 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 
 - [asf0/radiance-strix-egpu](https://github.com/asf0/radiance-strix-egpu) - Radiance fork adding an aux R9700 beside the iGPU: Qwen3.8-Flash-Next split across both cards, 113 GiB fully resident at about 117 tok/s decode.
 - [ayysasha/Strix-halo-dual-optimized](https://github.com/ayysasha/Strix-halo-dual-optimized) - TP=2 vLLM recipe over a USB4 pair with a tuned fused-MoE Triton config and a single-in-flight policy cutting interconnect latency about 8x.
+- [BeebroxAI/loom-ds41](https://github.com/BeebroxAI/loom-ds41) - Loom TP2 recipe serving DeepSeek-V4.1-Flash-1214 EXL3 2.92 bpw across two gfx1151 boxes over RoCE v2, with 189 GiB NVMe Engram tables and 1M-token slots.
+- [BeebroxAI/nemochonk-engine](https://github.com/BeebroxAI/nemochonk-engine) - HIP engine running NemoChonk Flash 422B EXL3 3.0 bpw across two R9700 cards and a Strix Halo iGPU, with an OpenAI API and 1,048,576-token context.
 - [DasDigitaleMomentum/strix-halo-cuda-combined-toolbox](https://github.com/DasDigitaleMomentum/strix-halo-cuda-combined-toolbox) - Distrobox container running llama.cpp with ROCm and CUDA backends in one build for dual-GPU tensor split with an NVIDIA card.
 - [hyukudan/strix-halo-usb4-driver](https://github.com/hyukudan/strix-halo-usb4-driver) - Linux 7.3 patch series turning the native AMD USB4 controllers of two machines into a DMA interconnect for distributed inference.
 - [jyatesdotdev/strix-rdma](https://github.com/jyatesdotdev/strix-rdma) - General RDMA transport between two hosts over the Thunderbolt NHI DMA rings, workload-agnostic and CI-tested.
