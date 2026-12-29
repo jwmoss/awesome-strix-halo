@@ -112,6 +112,7 @@ Engines built for several architectures that document Strix Halo support with me
 
 - [antirez/ds4](https://github.com/antirez/ds4) - DwarfStar's compact C engine for DeepSeek V4, GLM 5.3 and Qwen4, building for Metal, CUDA and ROCm on gfx1151.
 - [Atlas-Inf/atlas](https://github.com/Atlas-Inf/atlas) - Dependency-free pure-Rust engine with verified GB10 and gfx1151 targets behind a one-command OpenAI endpoint.
+- [defilantech/dluth](https://github.com/defilantech/dluth) - From-scratch Rust engine targeting GB10 CUDA and AOT gfx1151 HIP, measured on NemoChonk-Nano-95B at 1M context on 128 GB: 2,006 tok/s 4K prefill, 34 to 46 tok/s decode.
 - [mw00/project-maya](https://github.com/mw00/project-maya) - MoE runtime streaming across VRAM, RAM and NVMe on NVIDIA, AMD and Intel Arc: 36.5 tok/s at 1M context on a USB4 pair.
 - [Niko1221/Strata](https://github.com/Niko1221/Strata) - One-click engine and desktop app for Windows, Linux and Mac, with DFlash2 drafting and native compact quants on this GPU.
 - [vcruz305/exllamav3-amd](https://github.com/vcruz305/exllamav3-amd) - ExLlamaV3 port to RDNA 3.5: WMMA GEMV kernels, grouped MoE, int8 mixers and MTP, at 41 tok/s on Strix Halo.
