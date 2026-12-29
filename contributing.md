@@ -77,8 +77,7 @@ Self-submissions are welcome and evaluated by the same five principles as any ot
 2. Update the Contents table of contents if you add a new section. Add a new
    section only when at least three entries fit it; otherwise use the closest
    existing section.
-3. Run `bash .github/scripts/style-check.sh README.md` locally, or enable the
-   pre-push hook once with `git config core.hooksPath .githooks`.
+3. Run `bash .github/scripts/style-check.sh README.md` locally before opening the PR.
 4. Open a pull request with the template, naming the project and pointing to the
    evidence behind principles 1, 3, and 4 (the Strix-specific content, the proof
    of function, and recent activity). If you cannot open a pull request, use the

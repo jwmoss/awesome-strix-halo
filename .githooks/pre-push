@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# Pre-push hook: run the house style check before anything leaves the machine.
-# Contributors enable it with: git config core.hooksPath .githooks
-set -uo pipefail
-bash "$(git rev-parse --show-toplevel)/.github/scripts/style-check.sh" README.md
