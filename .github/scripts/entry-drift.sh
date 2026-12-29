@@ -60,7 +60,7 @@ pairs=$(git blame --date=short -- "$README" \
     }')
 
 total=$(printf '%s\n' "$pairs" | grep -c . )
-[ "$total" -gt 0 ] || { echo "entry-drift: no entries parsed from $README"; exit 1; }
+[ "$total" -gt 0 ] || { echo "entry-drift: no entries older than $cutoff yet"; exit 0; }
 
 echo "probing $total entries (lines older than $cutoff) for upstream activity since our line last changed…"
 results=$(printf '%s\n' "$pairs" | tr ' ' '\n' | xargs -P 8 -n 2 "$0" --probe | sort -rn)
