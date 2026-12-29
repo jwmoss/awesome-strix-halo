@@ -165,6 +165,7 @@ Two Strix Halo boxes join over USB4 or Thunderbolt, or a Radeon dGPU augments th
 - [apellegr/Strix-Halo-Models](https://github.com/apellegr/Strix-Halo-Models) - Server toolkit with 38 pre-tuned model configs and benchmarks: 70 tok/s on Qwen3 Coder 30B MoE and 51 tok/s on GPT-OSS 120B.
 - [botAGI/AGmind64](https://github.com/botAGI/AGmind64) - Finished one-command self-hosted stack for Strix Halo: local OpenAI-compatible LLM, embeddings, RAG, observability and SSO.
 - [botAGI/strix-halo-multislot](https://github.com/botAGI/strix-halo-multislot) - Multi-slot serving recipes with honest benchmarks, led by 236 tok/s aggregate at 32 streams on llama.cpp Vulkan.
+- [d3vmeh/strix-halo-dsh](https://github.com/d3vmeh/strix-halo-dsh) - One-command DeepSeek Harness install on a 128 GB Max+ 395, with a local models page, downloads, and a monitor for GPU load, memory and temperature.
 - [Hal0ai/hal0](https://github.com/Hal0ai/hal0) - Self-hosted platform turning a 128 GB box into a private OpenAI-compatible appliance: backend slots, a gateway, and a Vue UI on FastAPI and systemd.
 - [jaedync/crucible-kiln](https://github.com/jaedync/crucible-kiln) - Live dashboard and OpenAI gateway over a Crucible machine, reading engine progress from the systemd journal.
 - [jwmoss/owl](https://github.com/jwmoss/owl) - NixOS module running halogen, Gufo and Maya as systemd services with one model at a time, GPU memory preflight, and SHA-verified weights.
