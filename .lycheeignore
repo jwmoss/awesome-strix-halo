@@ -1,2 +1,4 @@
 # Reddit blocks automated link checks with 403
 https://www.reddit.com/*
+# AUR returns intermittent 502s to CI
+https://aur.archlinux.org/*
